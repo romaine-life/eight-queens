@@ -21,7 +21,7 @@ No backend or API.
 
 ## Engine Layer (frontend/src/engine/)
 
-```
+```text
 QueensPuzzle          - core GA class (ported from C#); step() runs one generation
 AlgorithmRunner       - wraps QueensPuzzle; manages cumulative stats; runGeneration/runGenerations
 GenerationBuffer      - async lookahead buffer (setTimeout); pre-computes gens ahead of animation
@@ -48,21 +48,21 @@ Key engine files:
 - BreadcrumbTrail — shows navigation context; click segments to navigate back
 - Controls — Full/Micro granularity, play/pause/step/stepN/back/reset, speed slider; spacebar toggles play/pause
 
-**Column 1: Board + Specimen**
+### Column 1: Board + Specimen
 
 - `Chessboard` — renders queens, shows attack lines when started; accepts `zoomed` prop to scale board via ResizeObserver to fill container (used in specimen drill-down)
 - `SpecimenPanel` — click any specimen to inspect: id, fitness, born gen, role, mutation, parentage, crossover point, sibling; displays `PoolOrigin` coordinate showing exactly where in the pipeline the specimen was observed
 - Specimen drill-down view (replaces Column 3 content): 3-part flex row — scaled chessboard (height-constrained via `aspectRatio: 1`), SpecimenPanel column, MatedPairPanel column
 
-**Column 2: Config (flex 0.7)**
+### Column 2: Config (flex 0.7)
 
 - `ConfigPanel` — Initial Settings (population, crossover range, mutation %), Status, Totals This Generation, Cumulative Totals; preset dropdown; inputs support mousewheel
 
-**Column 3: Breeding / Walkthrough**
+### Column 3: Breeding / Walkthrough
 
 - `SubPhaseScreen` — unified screen driven by `TimeCoordinate`, showing population (via `SpecimenList`) and breeding pairs (via `PairList`) at each completed operation. Used in both full step and micro modes. Panel uses flex layout so the specimen list fills available height above the fixed-height pair list.
 
-**Column 4: Chart**
+### Column 4: Chart
 
 - `GenerationChart` — fitness history; fractional playhead from AnimationClock for smooth animation
 
@@ -70,7 +70,7 @@ All panels are zoomable (`ZoomablePanel`); ESC or backdrop click closes zoom. Wh
 
 ## Session Flow
 
-```
+```text
 config → running → review
 ```
 
@@ -112,7 +112,7 @@ The pipeline maintains two parallel sets visible on every granular step screen:
 Pair lifecycle follows specimens — when a parent is pruned, its pairs are removed:
 
 | Op | Pairs state (completed) |
-|----|------------|
+| ---- | ------------ |
 | 0 (Age) | Previous gen's pairs persist (parents just aged) |
 | 1 (Remove elders) | Pairs pruned alongside elder parents → typically empty |
 | 2 (Select pairs) | New pairs created from roulette wheel selection |
@@ -148,7 +148,7 @@ Both `SubPhaseScreen` and `OperationPanel` display two groups on every screen: a
 ## Presets (frontend/src/data/presets.ts)
 
 | id | name | pop | crossover | mutation |
-|----|------|-----|-----------|----------|
+| ---- | ------ | ----- | ----------- | ---------- |
 | quick-demo | Quick Demo | 100 | [1,6] | 25% |
 | standard | Standard | 10000 | [1,6] | 25% |
 | high-mutation | High Mutation | 10000 | [1,6] | 50% |
@@ -164,6 +164,7 @@ Both `SubPhaseScreen` and `OperationPanel` display two groups on every screen: a
 ## Infra (tofu/)
 
 OpenTofu (Terraform) in `tofu/`. Manages:
+
 - `azurerm_resource_group` (eight-queens-rg)
 - `azurerm_static_web_app` (eight-queens-app)
 - DNS CNAME record for queens.romaine.life
